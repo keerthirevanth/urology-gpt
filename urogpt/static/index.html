@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urology GPT</title>
+<style>
+:root{--bg:#f5f7f7;--card:#fff;--ink:#17282b;--soft:#566a6e;--line:#d8e0e1;--brand:#0b6b70;--tint:#e3f0f0;--warn:#8a3b12;--warnbg:#fdf0e6}
+@media(prefers-color-scheme:dark){:root{--bg:#101819;--card:#182325;--ink:#e6eeee;--soft:#9fb2b5;--line:#2c3b3e;--brand:#6cc5c9;--tint:#1d3437;--warn:#f3b48c;--warnbg:#38251a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
+header,form,.in{max-width:820px;width:100%;margin:0 auto;padding-inline:16px}
+header{padding-block:14px 10px}h1{font-size:19px;margin:0}header p{margin:2px 0 0;color:var(--soft);font-size:14px}
+main{flex:1;overflow-y:auto;border-block:1px solid var(--line)}
+.in{padding-block:18px}
+.q{background:var(--tint);border-radius:10px;padding:9px 13px;margin:22px 0 10px auto;width:fit-content;max-width:88%;overflow-wrap:anywhere}
+.a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-wrap:anywhere}
+.a.fixed{background:var(--warnbg);border-color:var(--warn)}
+.body{white-space:pre-wrap}
+.cite{border:0;background:var(--tint);color:var(--brand);font:600 12px/1 inherit;font-size:12px;border-radius:5px;padding:4px 6px;margin-left:3px;cursor:pointer}
+.note{color:var(--warn);font-size:14px;margin:0 0 8px}
+details{border-top:1px solid var(--line);padding:9px 0}details:first-of-type{margin-top:12px}
+summary{cursor:pointer;font-size:14px}summary b{color:var(--brand)}
+blockquote{margin:8px 0;padding-left:12px;border-left:2px solid var(--line);font-size:14px}
+.meta{color:var(--soft);font-size:13px}a{color:var(--brand)}
+.rate{margin-top:10px;font-size:13px;color:var(--soft)}
+.rate button,.ex button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.ex{display:flex;flex-wrap:wrap;gap:8px}
+form{display:flex;gap:8px;padding-block:12px}
+textarea{flex:1;resize:none;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;height:48px}
+form button{background:var(--brand);color:var(--card);border:0;border-radius:9px;padding:0 20px;font:600 15px inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Urology GPT: MR and BD training</h1>
+<p>Pilot: check each source, as most have not been medically reviewed. Not for patient care. Questions are saved, so leave out patient names.</p></header>
+<main><div class="in" id="log" aria-live="polite">
+<div class="ex" id="ex"></div></div></main>
+<form id="f"><textarea id="q" maxlength="1000" aria-label="Your question" placeholder="Ask about a disease, molecule, procedure or instrument"></textarea><button id="go">Ask</button></form>
+<script>
+const $=id=>document.getElementById(id),log=$("log");
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const post=async(u,b)=>{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw Error(r.status);return r.json()};
+["Which alpha-blockers affect ejaculation the most?","How does mirabegron work?","PCNL or RIRS: which has the better stone-free rate?","Which stent materials resist encrustation?"].forEach(t=>{const b=el("button","",t);b.onclick=()=>ask(t);$("ex").append(b)});
+function render(box,d){
+  box.textContent="";box.classList.toggle("fixed",d.mode==="fixed");
+  if(d.mode==="passages")box.append(el("p","note",d.note));
+  const open=n=>{const s=box.querySelector(`[data-n="${n}"]`);if(s){s.open=true;s.scrollIntoView({block:"nearest",behavior:"smooth"})}};
+  if(d.segments.length){const b=el("div","body");d.segments.forEach(s=>{b.append(s.text);s.cites.forEach(n=>{const c=el("button","cite",n);c.setAttribute("aria-label","Show source "+n);c.onclick=()=>open(n);b.append(c)})});box.append(b)}
+  d.sources.forEach(s=>{const x=el("details");x.dataset.n=s.n;const h=el("summary");h.append(el("b","",s.n+". "),s.title+(s.year?" ("+s.year+")":""));x.append(h);
+    x.append(el("div","meta",s.heading));s.quotes.forEach(q=>x.append(el("blockquote","",q)));
+    const m=el("div","meta",[s.authors,s.journal,s.license,s.review_status].filter(Boolean).join(" · ")+" · ");const a=el("a","",s.url.startsWith("/")?"Open document":"Open paper");const pg=/^Page (\d+)/.exec(s.heading);a.href=s.url+(pg?"#page="+pg[1]:"");a.target="_blank";a.rel="noopener";m.append(a);x.append(m);box.append(x)});
+  if(d.mode!=="fixed"&&d.mode!=="greeting"){const r=el("div","rate","Was this useful? ");[["up","Yes"],["down","No"]].forEach(([v,t])=>{const b=el("button","",t);b.type="button";b.onclick=async()=>{try{await post("/api/rate",{id:d.id,rating:v});r.textContent="Thanks, saved."}catch{r.append(" Could not save that.")}};r.append(b," ")});box.append(r)}
+}
+async function ask(t){
+  t=t.trim();if(!t||$("go").disabled)return;$("ex")?.remove();
+  $("q").value="";$("go").disabled=true;log.append(el("div","q",t));const box=el("div","a","Searching the papers…");log.append(box);box.scrollIntoView({block:"end"});
+  try{render(box,await post("/api/ask",{question:t}))}catch{box.textContent="That did not go through. Check that the app is still running, then ask again."}
+  $("go").disabled=false;box.previousSibling.scrollIntoView({block:"start"});$("q").focus();
+}
+$("f").onsubmit=e=>{e.preventDefault();ask($("q").value)};
+$("q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask($("q").value)}};
+</script>
+</body></html>

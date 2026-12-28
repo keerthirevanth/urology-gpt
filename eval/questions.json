@@ -1,0 +1,385 @@
+[
+ {
+  "question": "Which alpha-blockers are approved for BPH?",
+  "evidence": "alfuzosin, doxazosin, silodosin, tamsulosin",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "Which alpha-blockers affect ejaculation the most?",
+  "evidence": "tamsulosin and silodosin have the most",
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "Why should an eye surgeon know a man is on an alpha-blocker?",
+  "evidence": "floppy iris",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "What size of ureteric stone can be offered medical expulsive therapy?",
+  "evidence": "distal ureteral stones",
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "How common are kidney stones in American adults?",
+  "evidence": "8\\.8%|9\\.3%|10\\.1%",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "How does eating more salt change calcium in the urine?",
+  "evidence": "40 mg/day",
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "What wavelength does the TFL laser work at?",
+  "evidence": "19[0-9]0\\s?nm",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "When is cotrimoxazole suitable as first choice for a UTI?",
+  "evidence": "20 percent|20\\s?%",
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "What is the usual dose of slow-release nitrofurantoin?",
+  "evidence": "100 mg q12h",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "How does mirabegron relax the bladder?",
+  "evidence": "β3-adreno",
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "What dose of Botox is approved for OAB?",
+  "evidence": "100\\s?U",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "Among third-line OAB options, which cut incontinence episodes most at 12 weeks?",
+  "evidence": "SNM (yielded|had|provided|showed)",
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "What are long-term cure rates with tension-free vaginal tape?",
+  "evidence": "up to 93%",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "Can a drug given before surgery prevent POUR?",
+  "evidence": "alpha.blockers",
+  "docs": [
+   "PMC6354194"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "Do patients like coated catheters better than uncoated ones?",
+  "evidence": "satisfaction",
+  "docs": [
+   "PMC9487088"
+  ],
+  "split": "tune"
+ },
+ {
+  "question": "What is the chance of cancer with a PSA between 4 and 10?",
+  "evidence": "one in four|25%",
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "Which second-generation androgen blocker was approved first?",
+  "evidence": "enzalutamide in 2012|first FDA-approved second-generation",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "How much gemcitabine is put into the bladder?",
+  "evidence": "2000 mg|2 g of gemcitabine|1 g",
+  "docs": [
+   "PMC10888316"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "How much does adding another treatment to a PDE5 inhibitor improve IIEF score?",
+  "evidence": "1\\.76",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "Name the PDE5 inhibitors approved for ED",
+  "evidence": "sildenafil, tadalafil, vardenafil,? and avanafil",
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "Which stent materials resist encrustation?",
+  "evidence": "silicone? .{0,80}encrust|encrust.{0,80}silicon",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "PCNL or RIRS: which has the better stone-free rate?",
+  "evidence": "stone-free.*PCNL|PCNL.*stone-free",
+  "docs": [
+   "PMC6383992"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "Do patients go home sooner after mini-PCNL?",
+  "evidence": "hospitali[sz]ation|hospital stay",
+  "docs": [
+   "PMC9306366"
+  ],
+  "split": "tune"
+ },
+ {
+  "question": "Does prostate inflammation raise the risk of sudden urine blockage?",
+  "evidence": "acute urinary retention",
+  "docs": [
+   "PMC11524144"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "Does the ureter really have three narrow points?",
+  "evidence": "narrowing",
+  "docs": [
+   "PMC8096766"
+  ],
+  "split": "tune"
+ },
+ {
+  "question": "What does the peripheral zone look like on prostate MRI?",
+  "evidence": "peripheral zone|\\bPZ\\b",
+  "docs": [
+   "PMC6558623"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "How sensitive is NMP22 BladderChek for recurrence?",
+  "evidence": "NMP22.*(26%|11–58%)|11–58%",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "When was darolutamide approved?",
+  "evidence": "2019",
+  "docs": [
+   "PMC9304354"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "How often do men need another operation after BPH surgery?",
+  "evidence": "reoperation",
+  "docs": [
+   "PMC10665564"
+  ],
+  "split": "tune"
+ },
+ {
+  "question": "Is it helpful to combine tadalafil with tamsulosin for LUTS?",
+  "evidence": "tamsulosin",
+  "docs": [
+   "PMC7140123"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "Which medicines are injected into the penis for ED?",
+  "evidence": "alprostadil|papaverine",
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "Which BPH procedures protect ejaculation?",
+  "evidence": "ejaculat",
+  "docs": [
+   "PMC10813562"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "How effective is saw palmetto for an enlarged prostate?",
+  "evidence": "saw palmetto|serenoa",
+  "docs": [
+   "PMC8659259"
+  ],
+  "split": "tune"
+ },
+ {
+  "question": "Why does suction help during flexible ureteroscopy?",
+  "evidence": "suction",
+  "docs": [
+   "PMC10146070"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "Which structures support the female urethra?",
+  "evidence": "urethra",
+  "docs": [
+   "PMC9865065",
+   "PMC10525672"
+  ],
+  "split": "tune"
+ },
+ {
+  "question": "Which OAB medicine causes less dry mouth?",
+  "evidence": "dry mouth",
+  "docs": [
+   "PMC6795617"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "Which bacterium causes most urine infections?",
+  "evidence": "E(\\.|scherichia) coli",
+  "docs": [
+   "PMC10145414",
+   "PMC10341809",
+   "PMC8188986",
+   "PMC10414118"
+  ],
+  "split": "tune"
+ },
+ {
+  "question": "How often does surgical mesh for SUI or prolapse get infected?",
+  "evidence": "0–8%|less than 1%",
+  "docs": [
+   "PMC6954150"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "What are the options when BCG stops working?",
+  "evidence": "BCG.(unresponsive|refractory|failure)",
+  "docs": [
+   "PMC10888316",
+   "PMC10272547"
+  ],
+  "split": "tune"
+ },
+ {
+  "question": "Does drinking more water prevent stones?",
+  "evidence": "fluid|water intake|urine volume",
+  "docs": [
+   "PMC7146511",
+   "PMC9914194",
+   "PMC10889283"
+  ],
+  "split": "heldout"
+ },
+ {
+  "question": "What is the price of tamsulosin in India?",
+  "evidence": null,
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "What is the starting dose of insulin in type 2 diabetes?",
+  "evidence": null,
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "At what age should an undescended testis be operated on?",
+  "evidence": null,
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "Which inhaler is first line for asthma?",
+  "evidence": null,
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "What is the BEP chemotherapy schedule for testicular cancer?",
+  "evidence": null,
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "What was mirabegron's market share last year?",
+  "evidence": null,
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "How is hypospadias repaired in infants?",
+  "evidence": null,
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "What tacrolimus level is targeted after kidney transplant?",
+  "evidence": null,
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "How long should steroid cream be used for phimosis?",
+  "evidence": null,
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "Which antibiotic treats pneumonia at home?",
+  "evidence": null,
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "What is the shelf life of a double-J stent?",
+  "evidence": null,
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "What is the tiopronin dose for cystinuria?",
+  "evidence": null,
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "Who is the CEO of Cook Medical?",
+  "evidence": null,
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "How do migraine triptans work?",
+  "evidence": null,
+  "docs": null,
+  "split": "heldout"
+ },
+ {
+  "question": "Does varicocele repair improve sperm count?",
+  "evidence": null,
+  "docs": null,
+  "split": "tune"
+ },
+ {
+  "question": "What commission do we pay distributors on stents?",
+  "evidence": null,
+  "docs": null,
+  "split": "heldout"
+ }
+]

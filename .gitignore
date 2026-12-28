@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/*.db
+data/*.building
+data/models/
+data/papers/
+documents/
+data/answers-*.json
+settings.json
+server/address.txt
+data/_*.txt
+.env
+.env.*
